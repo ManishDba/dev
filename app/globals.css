@@ -1,21 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* BGI Brand Colors */
+  --bgi-black: #050505;
+  --bgi-gold: #C9A227;
+  --bgi-gold-soft: #E7C766;
+  --bgi-cream: #FFF8E7;
+  --bgi-rose: #E8A0A8;
+  --bgi-rose-soft: #F8E5E7;
+  --bgi-brown: #241A12;
+  --bgi-white: #FFFFFF;
+
+  --background: var(--bgi-cream);
+  --foreground: var(--bgi-black);
 }
 
 @theme inline {
+  --color-bgi-black: var(--bgi-black);
+  --color-bgi-gold: var(--bgi-gold);
+  --color-bgi-gold-soft: var(--bgi-gold-soft);
+  --color-bgi-cream: var(--bgi-cream);
+  --color-bgi-rose: var(--bgi-rose);
+  --color-bgi-rose-soft: var(--bgi-rose-soft);
+  --color-bgi-brown: var(--bgi-brown);
+  --color-bgi-white: var(--bgi-white);
+  
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: var(--bgi-black);
+    --foreground: var(--bgi-cream);
   }
 }
 
@@ -23,4 +40,25 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(to right, var(--bgi-gold), var(--bgi-gold-soft), var(--bgi-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
 }
