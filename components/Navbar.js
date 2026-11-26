@@ -3,11 +3,14 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,12 +29,16 @@ export default function Navbar() {
     { name: "Contact", href: "/contact" },
   ];
 
+  const useDarkText = isScrolled || !isHomePage;
+
   return (
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-black/90 backdrop-blur-md border-b border-[#C9A227]/30 py-3 shadow-lg"
-          : "bg-transparent py-5"
+          ? "bg-white/95 backdrop-blur-md border-b border-[#C9A227]/30 py-3 shadow-lg"
+          : isHomePage
+          ? "bg-transparent py-5"
+          : "bg-[#FFF8E7]/90 backdrop-blur-sm border-b border-[#C9A227]/15 py-4"
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
@@ -46,8 +53,8 @@ export default function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className={`text-sm tracking-wide transition-colors ${
-                isScrolled ? "text-gray-300 hover:text-[#C9A227]" : "text-white hover:text-[#C9A227]"
+              className={`text-sm font-medium tracking-wide transition-colors ${
+                useDarkText ? "text-[#050505] hover:text-[#C9A227]" : "text-white hover:text-[#C9A227]"
               }`}
             >
               {link.name}
@@ -55,7 +62,11 @@ export default function Navbar() {
           ))}
           <Link
             href="/products"
-            className="border border-[#C9A227] text-[#C9A227] px-6 py-2 rounded-sm hover:bg-[#C9A227] hover:text-black transition-all"
+            className={`border border-[#C9A227] px-6 py-2 rounded-sm font-medium transition-all ${
+              useDarkText
+                ? "bg-[#C9A227] text-black hover:bg-[#050505] hover:text-[#C9A227]"
+                : "text-[#C9A227] hover:bg-[#C9A227] hover:text-black"
+            }`}
           >
             Shop Now
           </Link>
