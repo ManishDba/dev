@@ -47,21 +47,21 @@ export default function GulabJalFeature() {
 
           {/* Center Product Image */}
           <div className="relative flex flex-col items-center justify-center order-1 md:order-2">
-            <div className="relative w-[300px] h-[340px] md:w-[320px] md:h-[380px] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/80 group">
+            <div className="relative w-full max-w-[360px] aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-white/90 bg-white group">
               <Image
                 src="/gulab_jal_features.jpg"
                 alt="BGI Gulab Jal Pure Rose Water Bottle"
                 fill
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                className="object-contain group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-center">
-                <span className="text-xs font-serif tracking-widest uppercase text-[#FFF8E7]">
-                  Available in 3 Sizes
-                </span>
-                <p className="text-sm font-semibold text-[#C9A227]">
-                  60 ml &bull; 120 ml &bull; 200 ml
-                </p>
-              </div>
+            </div>
+            <div className="mt-4 px-5 py-2 rounded-full bg-[#241A12] text-center shadow-md border border-[#C9A227]/40">
+              <span className="text-[11px] font-serif tracking-widest uppercase text-[#FFF8E7] mr-2">
+                Available Sizes:
+              </span>
+              <span className="text-xs font-semibold text-[#C9A227]">
+                60 ml &bull; 120 ml &bull; 200 ml
+              </span>
             </div>
           </div>
 

@@ -101,12 +101,12 @@ export default function Products() {
                 </div>
               </div>
             </div>
-            <div className="relative h-[340px] md:h-[420px] w-full">
+            <div className="relative w-full aspect-square max-w-[460px] mx-auto bg-white/5">
               <Image
                 src="/gulab_jal_sizes.jpg"
                 alt="BGI Gulab Jal 60ml, 120ml, 200ml bottle sizes"
                 fill
-                className="object-cover"
+                className="object-contain"
                 priority
               />
             </div>
@@ -120,20 +120,24 @@ export default function Products() {
               key={i}
               className="bg-white rounded-xl shadow-md border border-[#C9A227]/20 flex flex-col overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
             >
-              {/* Image Container */}
-              <div className="relative w-full h-72 bg-[#F8E5E7] overflow-hidden group">
+              {/* Top Tag Bar */}
+              <div className="flex items-center justify-between px-5 py-3 bg-[#FFF8E7] border-b border-[#C9A227]/15">
+                <span className="text-[11px] font-semibold tracking-wide text-[#241A12]">
+                  {p.badge}
+                </span>
+                <span className="bg-[#241A12] text-[#C9A227] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                  {p.volume}
+                </span>
+              </div>
+
+              {/* Image Container - Full Aspect Square so nothing is cropped */}
+              <div className="relative w-full aspect-square bg-white overflow-hidden group">
                 <Image
                   src={p.img}
                   alt={`${p.name} ${p.volume}`}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-contain group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute top-4 right-4 bg-black/80 text-[#C9A227] text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-[#C9A227]/50 backdrop-blur-sm">
-                  {p.volume}
-                </div>
-                <div className="absolute top-4 left-4 bg-white/90 text-[#241A12] text-[11px] font-semibold tracking-wide px-3 py-1 rounded-sm shadow-sm">
-                  {p.badge}
-                </div>
               </div>
 
               {/* Card Body */}

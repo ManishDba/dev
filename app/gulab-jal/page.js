@@ -53,17 +53,14 @@ export default function GulabJal() {
         {/* Hero Section with Sizes Image */}
         <div className="bg-white rounded-2xl border border-[#C9A227]/20 shadow-lg overflow-hidden mb-20">
           <div className="grid grid-cols-1 lg:grid-cols-2 items-center">
-            <div className="relative h-[400px] md:h-[500px] w-full bg-[#F8E5E7]">
+            <div className="relative w-full aspect-square max-w-[540px] mx-auto bg-white">
               <Image
                 src="/gulab_jal_sizes.jpg"
                 alt="BGI Gulab Jal Pure Rose Water in 120ml, 200ml, 60ml"
                 fill
-                className="object-cover"
+                className="object-contain"
                 priority
               />
-              <div className="absolute top-4 left-4 bg-black/80 text-[#FFF8E7] text-xs font-serif uppercase tracking-widest px-3 py-1.5 rounded-full backdrop-blur-sm border border-[#C9A227]/40">
-                100% Pure & Natural
-              </div>
             </div>
 
             <div className="p-8 md:p-14 flex flex-col justify-center">
@@ -140,12 +137,12 @@ export default function GulabJal() {
               </div>
             </div>
 
-            <div className="order-1 lg:order-2 relative h-[380px] md:h-[500px] w-full">
+            <div className="order-1 lg:order-2 relative w-full aspect-square max-w-[540px] mx-auto bg-white">
               <Image
                 src="/gulab_jal_culinary.jpg"
                 alt="BGI Gulab Jal for Cooking and Beverages"
                 fill
-                className="object-cover"
+                className="object-contain"
               />
             </div>
           </div>

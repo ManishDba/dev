@@ -45,7 +45,14 @@ export default function Footer() {
           <h4 className="text-[#C9A227] font-serif tracking-widest uppercase text-sm mb-2">
             Connect
           </h4>
-          <div className="flex gap-4 mb-4">
+          <a
+            href="tel:+919870828413"
+            className="flex items-center gap-2 text-gray-300 hover:text-[#C9A227] text-sm transition-colors"
+          >
+            <Phone size={16} className="text-[#C9A227]" />
+            <span>+91 9870828413</span>
+          </a>
+          <div className="flex gap-4 mb-4 mt-2">
             <a href="#" className="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center text-gray-400 hover:text-black hover:bg-[#C9A227] hover:border-[#C9A227] transition-all text-xs font-semibold">
               IG
             </a>
